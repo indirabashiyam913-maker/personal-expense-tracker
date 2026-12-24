@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Expense Tracker - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>ExpenseTrack</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+            <a href="{{ url_for('add_expense') }}">
+                Add Transaction
+            </a>
+
+            <a href="{{ url_for('home') }}">Logout</a>
+        </nav>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>My Dashboard</h1>
+                <p>Welcome to your personal finance manager!</p>
+            </div>
+
+            <a href="{{ url_for('add_expense') }}">
+                + Add Transaction
+            </a>
+
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+
+            <div class="dashboard-card income">
+                <h3>Total Income</h3>
+                <p id="totalIncome">₹0.00</p>
+            </div>
+
+            <div class="dashboard-card expense">
+                <h3>Total Expenses</h3>
+                <p id="totalExpense">₹0.00</p>
+            </div>
+
+            <div class="dashboard-card balance">
+                <h3>Available Balance</h3>
+                <p id="balance">₹0.00</p>
+            </div>
+
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="transaction-section">
+
+            <h2>Recent Transactions</h2>
+
+            <div class="transaction-table">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript Connection -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

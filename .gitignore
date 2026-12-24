@@ -1,0 +1,22 @@
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database files - do not upload personal data
+*.db
+*.sqlite
+*.sqlite3
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Editor files
+.vscode/
+
+# XAMPP installation - do not upload
+/Database/
