@@ -6,75 +6,268 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Personal Expense Tracker - Dashboard</title>
+    <title>Spend Flow | Dashboard</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body class="dashboard-page">
 
-    <!-- Sidebar -->
-    <div class="sidebar">
+<div class="dashboard-layout">
 
-        <h2>ExpenseTrack</h2>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-        <nav>
-            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <div class="sidebar-brand">
+            <div class="brand-icon">S</div>
+            <h2>Spend Flow</h2>
+        </div>
 
-            <a href="{{ url_for('add_expense') }}">
-                Add Transaction
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}" class="active">
+                <span>▦</span> Dashboard
             </a>
 
-            <a href="{{ url_for('home') }}">Logout</a>
+            <a href="#budget">
+                <span>◎</span> Monthly Budget
+            </a>
+
+            <a href="#transactions">
+                <span>⇄</span> Transactions
+            </a>
+
+            <a href="{{ url_for('add_expense') }}">
+                <span>＋</span> Add Transaction
+            </a>
+
         </nav>
 
-    </div>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('home') }}">
+                <span>↪</span> Logout
+            </a>
+        </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
+    </aside>
 
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
         <header class="dashboard-header">
 
             <div>
+                <p class="header-subtitle">FINANCIAL OVERVIEW</p>
+
                 <h1>My Dashboard</h1>
-                <p>Welcome to your personal finance manager!</p>
+
+                <p>Welcome back! Here's your financial summary.</p>
             </div>
 
-            <a href="{{ url_for('add_expense') }}">
-                + Add Transaction
-            </a>
+            <div class="header-actions">
+
+                <span id="currentDate"></span>
+
+                <!-- THEME BUTTON -->
+                <button type="button"
+                        id="themeToggle"
+                        class="theme-toggle"
+                        title="Switch theme"
+                        aria-label="Switch theme">
+                    🌙
+                </button>
+
+                <a href="{{ url_for('add_expense') }}"
+                   class="primary-button">
+                    + Add Transaction
+                </a>
+
+            </div>
 
         </header>
 
-        <!-- Summary Cards -->
-        <div class="summary-cards">
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-cards">
 
             <div class="dashboard-card income">
-                <h3>Total Income</h3>
-                <p id="totalIncome">₹0.00</p>
+
+                <div class="card-top">
+                    <span>Total Income</span>
+                    <span class="card-icon">↗</span>
+                </div>
+
+                <h2 id="totalIncome">₹0.00</h2>
+                <p>Overall income</p>
+
             </div>
+
 
             <div class="dashboard-card expense">
-                <h3>Total Expenses</h3>
-                <p id="totalExpense">₹0.00</p>
+
+                <div class="card-top">
+                    <span>Total Expenses</span>
+                    <span class="card-icon">↘</span>
+                </div>
+
+                <h2 id="totalExpense">₹0.00</h2>
+                <p>Overall expenses</p>
+
             </div>
+
 
             <div class="dashboard-card balance">
-                <h3>Available Balance</h3>
-                <p id="balance">₹0.00</p>
+
+                <div class="card-top">
+                    <span>Available Balance</span>
+                    <span class="card-icon">₹</span>
+                </div>
+
+                <h2 id="balance">₹0.00</h2>
+                <p>Income minus expenses</p>
+
             </div>
 
-        </div>
+        </section>
 
-        <!-- Recent Transactions -->
-        <div class="transaction-section">
 
-            <h2>Recent Transactions</h2>
+        <!-- SAVINGS VS SPENDING -->
+        <section class="chart-card savings-chart-section">
+
+            <h3>Savings vs Spending</h3>
+
+            <p>Your financial distribution</p>
+
+            <div class="chart-container doughnut-container">
+
+                <canvas id="savingsSpentChart"></canvas>
+
+            </div>
+
+            <div class="chart-balance">
+                Available Balance:
+                <strong id="chartBalance">₹0.00</strong>
+            </div>
+
+        </section>
+
+
+        <!-- MONTHLY BUDGET -->
+        <section class="budget-section" id="budget">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Monthly Spending Limit</h2>
+                    <p>Plan your spending and stay within your budget.</p>
+                </div>
+
+            </div>
+
+            <form id="monthlyBudgetForm">
+
+                <label for="budgetLimit">
+                    Monthly spending limit (₹)
+                </label>
+
+                <div class="budget-input-group">
+
+                    <input
+                        type="number"
+                        id="budgetLimit"
+                        name="spending_limit"
+                        placeholder="Enter your budget"
+                        min="1"
+                        step="0.01"
+                        required
+                    >
+
+                    <button type="submit">
+                        Save Budget
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <div class="budget-details">
+
+                <div>
+                    <h3>Monthly Budget</h3>
+                    <p id="budgetAmount">₹0.00</p>
+                </div>
+
+                <div>
+                    <h3>Amount Spent</h3>
+                    <p id="budgetSpent">₹0.00</p>
+                </div>
+
+                <div>
+                    <h3>Remaining Budget</h3>
+                    <p id="budgetRemaining">₹0.00</p>
+                </div>
+
+            </div>
+
+
+            <div class="budget-progress-container">
+
+                <div class="budget-progress-bar">
+                    <div id="budgetProgress"></div>
+                </div>
+
+                <p id="budgetMessage">
+                    Set your monthly budget to get started.
+                </p>
+
+                <div id="budgetAlert"
+                     class="budget-alert"
+                     style="display:none;"
+                     role="alert"
+                     aria-live="polite">
+
+                    <span id="budgetAlertIcon"></span>
+                    <span id="budgetAlertText"></span>
+
+                </div>
+
+            </div>
+
+            <p id="budgetStatus"></p>
+
+        </section>
+
+
+        <!-- RECENT TRANSACTIONS -->
+        <section class="transaction-section" id="transactions">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Recent Transactions</h2>
+                    <p>Review your income and expenses.</p>
+                </div>
+
+                <a href="{{ url_for('add_expense') }}"
+                   class="secondary-button">
+                    View / Add Transactions
+                </a>
+
+            </div>
+
 
             <div class="transaction-table">
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>Date</th>
@@ -86,19 +279,88 @@
                         </tr>
                     </thead>
 
-                    <tbody id="transactionList">
-                    </tbody>
+                    <tbody id="transactionList"></tbody>
 
                 </table>
 
             </div>
 
-        </div>
+        </section>
 
-    </div>
 
-    <!-- JavaScript Connection -->
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            Spend Flow © 2026 | Personal Finance Dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CURRENT DATE -->
+<script>
+
+    const dateElement = document.getElementById("currentDate");
+
+    if (dateElement) {
+
+        dateElement.textContent =
+            new Date().toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+    }
+
+</script>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+<script>
+(function () {
+
+    const button = document.getElementById("themeToggle");
+
+    if (!button) {
+        console.error("Theme button not found");
+        return;
+    }
+
+    // Load saved theme
+    let theme = localStorage.getItem("spendflow-theme") || "dark";
+
+    function updateTheme() {
+
+        document.documentElement.setAttribute("data-theme", theme);
+
+        button.textContent = theme === "dark" ? "☀️" : "🌙";
+
+        button.title = theme === "dark"
+            ? "Switch to Light Mode"
+            : "Switch to Dark Mode";
+
+    }
+
+    updateTheme();
+
+    button.addEventListener("click", function () {
+
+        theme = theme === "dark" ? "light" : "dark";
+
+        localStorage.setItem("spendflow-theme", theme);
+
+        updateTheme();
+
+        console.log("Theme changed to:", theme);
+
+    });
+
+})();
+</script>
 
 </body>
 </html>

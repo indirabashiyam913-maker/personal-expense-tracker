@@ -3,75 +3,225 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Add Transaction - ExpenseTrack</title>
+    <title>SpendFlow | Add Transaction</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
 </head>
 
-<body>
+<body class="transaction-page">
 
-    <div class="container">
+    <!-- THEME TOGGLE -->
+    <button
+        type="button"
+        id="themeToggle"
+        class="theme-toggle transaction-theme-toggle"
+        title="Switch theme"
+        aria-label="Switch theme"
+    >
+        🌙
+    </button>
 
-        <h1>Add New Transaction</h1>
-        <p class="description">Enter your income or expenses</p>
 
+    <!-- MAIN CONTAINER -->
+    <div class="container transaction-container">
+
+        <!-- BRAND -->
+        <div class="transaction-brand">
+
+            <div class="transaction-brand-icon">S</div>
+
+            <span>Spend Flow</span>
+
+        </div>
+
+
+        <!-- PAGE HEADING -->
+        <div class="transaction-heading">
+
+            <h1>Add New Transaction</h1>
+
+            <p class="description">
+                Enter your income or expenses
+            </p>
+
+        </div>
+
+
+        <!-- TRANSACTION FORM -->
         <form id="expenseForm">
 
-            <label>Transaction Type:</label>
+            <!-- TRANSACTION TYPE -->
+            <label for="type">
+                Transaction Type
+            </label>
 
             <select id="type" required>
+
                 <option value="">Select Type</option>
+
                 <option value="income">Income</option>
+
                 <option value="expense">Expense</option>
+
             </select>
 
-            <label>Amount (₹):</label>
 
-            <input type="number" id="amount"
-                   placeholder="Enter amount"
-                   min="0.01" step="0.01" required>
+            <!-- AMOUNT -->
+            <label for="amount">
+                Amount (₹)
+            </label>
 
-            <label>Category:</label>
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+
+            <!-- CATEGORY -->
+            <label for="category">
+                Category
+            </label>
 
             <select id="category" required>
+
                 <option value="">Select Category</option>
+
                 <option>Salary</option>
+
                 <option>Food</option>
+
                 <option>Travel</option>
+
                 <option>Shopping</option>
+
                 <option>Education</option>
+
                 <option>Entertainment</option>
+
                 <option>Other</option>
+
             </select>
 
-            <label>Description:</label>
 
-            <input type="text" id="description"
-                   placeholder="Enter description" required>
+            <!-- DESCRIPTION -->
+            <label for="description">
+                Description
+            </label>
 
-            <label>Date:</label>
+            <input
+                type="text"
+                id="description"
+                placeholder="Enter description"
+                required
+            >
 
-            <input type="date" id="date" required>
 
-            <button type="submit">Save Transaction</button>
+            <!-- DATE -->
+            <label for="date">
+                Transaction Date
+            </label>
+
+            <input
+                type="date"
+                id="date"
+                name="date"
+                required
+            >
+
+            <small class="date-help">
+                You can select today or a previous date.
+                Future dates are not allowed.
+            </small>
+
+
+            <!-- SUBMIT -->
+            <button type="submit" class="save-transaction-btn">
+
+                Save Transaction
+
+            </button>
 
         </form>
 
+
+        <!-- MESSAGE -->
         <p id="transactionMessage"></p>
 
-        <br>
 
-        <a href="{{ url_for('dashboard') }}">
-            Back to Dashboard
-        </a>
+        <!-- BACK TO DASHBOARD -->
+        <div class="back-dashboard">
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
 
     </div>
 
+
+    <!-- EXISTING JAVASCRIPT -->
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+    <!-- THEME FUNCTIONALITY -->
+    <script>
+
+    (function () {
+
+        const button = document.getElementById("themeToggle");
+
+        if (!button) return;
+
+        let theme =
+            localStorage.getItem("spendflow-theme") || "dark";
+
+        function applyTheme() {
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                theme
+            );
+
+            button.textContent =
+                theme === "dark" ? "☀️" : "🌙";
+
+            button.title =
+                theme === "dark"
+                ? "Switch to Light Mode"
+                : "Switch to Dark Mode";
+
+        }
+
+        applyTheme();
+
+        button.addEventListener("click", function () {
+
+            theme =
+                theme === "dark" ? "light" : "dark";
+
+            localStorage.setItem(
+                "spendflow-theme",
+                theme
+            );
+
+            applyTheme();
+
+        });
+
+    })();
+
+    </script>
 
 </body>
 </html>

@@ -1,11 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExpenseTrack - Welcome</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Spend Flow - Welcome</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body class="auth-page">
@@ -17,61 +21,21 @@
             <p>Take control of your money, one step at a time.</p>
         </div>
 
-        <div class="auth-forms">
+        <div class="auth-card">
 
-            <!-- Login -->
-            <div class="auth-card">
+            <h2>Welcome!</h2>
 
-                <h2>Welcome Back!</h2>
-                <p class="auth-subtitle">Login to manage your finances.</p>
+            <p class="auth-subtitle">
+                Manage your income and expenses easily.
+            </p>
 
-                <form id="loginForm">
+            <a href="{{ url_for('login') }}">
+                <button type="button">Login</button>
+            </a>
 
-                    <label for="loginEmail">Email Address</label>
-                    <input type="email" id="loginEmail"
-                           placeholder="Enter your email" required>
-
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword"
-                           placeholder="Enter your password" required>
-
-                    <button type="submit">Login</button>
-
-                    <p id="loginMessage"></p>
-
-                </form>
-
-            </div>
-
-
-            <!-- Registration -->
-            <div class="auth-card">
-
-                <h2>Create Account</h2>
-                <p class="auth-subtitle">Start managing your money today.</p>
-
-                <form id="registerForm">
-
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name"
-                           placeholder="Enter your full name" required>
-
-                    <label for="registerEmail">Email Address</label>
-                    <input type="email" id="registerEmail"
-                           placeholder="Enter your email" required>
-
-                    <label for="registerPassword">Password</label>
-                    <input type="password" id="registerPassword"
-                           placeholder="Create a password"
-                           minlength="6" required>
-
-                    <button type="submit">Create Account</button>
-
-                    <p id="registerMessage"></p>
-
-                </form>
-
-            </div>
+            <a href="{{ url_for('register') }}">
+                <button type="button">Create Account</button>
+            </a>
 
         </div>
 
@@ -80,7 +44,6 @@
         </footer>
 
     </div>
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 </html>

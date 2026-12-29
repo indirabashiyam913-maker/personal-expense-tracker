@@ -15,6 +15,7 @@ def get_db_connection():
 def create_tables():
     connection = get_db_connection()
 
+    # Users table
     connection.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -24,6 +25,7 @@ def create_tables():
         )
     """)
 
+    # Transactions table
     connection.execute("""
         CREATE TABLE IF NOT EXISTS transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,6 +36,31 @@ def create_tables():
             description TEXT NOT NULL,
             date TEXT NOT NULL,
             FOREIGN KEY (user_id) REFERENCES users(id)
+        )
+    """)
+
+    # Password reset OTP table
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS password_reset_otps (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER UNIQUE NOT NULL,
+            otp_hash TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            attempts INTEGER DEFAULT 0,
+            created_at TEXT NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users(id)
+        )
+    """)
+
+        # Monthly Spending Budget table
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS monthly_budgets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            month TEXT NOT NULL,
+            spending_limit REAL NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users(id),
+            UNIQUE(user_id, month)
         )
     """)
 
