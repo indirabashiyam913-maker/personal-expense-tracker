@@ -125,61 +125,73 @@ setTransactionDateLimit();
     // 3. SAVE TRANSACTION
     // =====================================
 
-    const expenseForm = document.getElementById("expenseForm");
+ 
 
-    if (expenseForm) {
-        expenseForm.addEventListener("submit", async function (event) {
-            event.preventDefault();
+const expenseForm = document.getElementById("expenseForm");
 
-            const message = document.getElementById("transactionMessage");
+if (expenseForm) {
+    expenseForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-            const transaction = {
-                type: document.getElementById("type").value,
-                amount: Number(document.getElementById("amount").value),
-                category: document.getElementById("category").value,
-                description: document.getElementById("description").value.trim(),
-                date: document.getElementById("date").value
-            };
+        const message = document.getElementById("transactionMessage");
 
-            if (
-                !transaction.type ||
-                !Number.isFinite(transaction.amount) ||
-                transaction.amount <= 0 ||
-                !transaction.category ||
-                !transaction.description ||
-                !transaction.date
-            ) {
+        const transaction = {
+            type: document.getElementById("type").value,
+            amount: Number(document.getElementById("amount").value),
+            category: document.getElementById("category").value,
+            description: document.getElementById("description").value.trim(),
+            date: document.getElementById("date").value
+        };
+
+        if (
+            !transaction.type ||
+            !Number.isFinite(transaction.amount) ||
+            transaction.amount <= 0 ||
+            !transaction.category ||
+            !transaction.description ||
+            !transaction.date
+        ) {
+            message.textContent =
+                "Please enter all transaction details correctly.";
+            message.style.color = "red";
+            return;
+        }
+
+        try {
+            const response = await fetch("/save-transaction", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(transaction)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+
+                message.textContent = "Transaction added successfully!";
+                message.style.color = "green";
+
+                // Automatically redirect to dashboard
+                setTimeout(function () {
+                    window.location.href = "/dashboard";
+                }, 700);
+
+            } else {
                 message.textContent =
-                    "Please enter all transaction details correctly.";
+                    result.message || "Unable to save transaction.";
                 message.style.color = "red";
-                return;
             }
 
-            try {
-                const response = await fetch("/save-transaction", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(transaction)
-                });
+        } catch (error) {
+            console.error("Transaction error:", error);
 
-                const result = await response.json();
-
-                message.textContent = result.message;
-                message.style.color = response.ok ? "green" : "red";
-
-              if (response.ok) {
-    expenseForm.reset();
-    await loadBudget();
+            message.textContent = "Unable to save transaction.";
+            message.style.color = "red";
+        }
+    });
 }
-
-            } catch (error) {
-                console.error("Transaction error:", error);
-                message.textContent = "Unable to save transaction.";
-                message.style.color = "red";
-            }
-        });
-    }
-
 
     // =====================================
     // 4. LOAD DASHBOARD
